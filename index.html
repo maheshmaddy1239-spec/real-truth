@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TruthBite Live v2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="mark">TB</div>
+        <div>
+          <h1>TruthBite Live</h1>
+          <p>Live claim intelligence</p>
+        </div>
+      </div>
+
+      <div class="mode-card">
+        <span class="live-dot"></span>
+        <div>
+          <strong id="listenState">Not listening</strong>
+          <p>Chrome desktop recommended</p>
+        </div>
+      </div>
+
+      <div class="metric">
+        <strong id="transcriptCount">0</strong>
+        <span>transcript lines</span>
+      </div>
+      <div class="metric">
+        <strong id="claimCount">0</strong>
+        <span>claims detected</span>
+      </div>
+      <div class="metric">
+        <strong id="checkedCount">0</strong>
+        <span>claims checked</span>
+      </div>
+
+      <div class="side-note">
+        <strong>How to use live mode</strong>
+        <p>Open this app in Chrome. Play any video on speaker, then click Start Listening. For cleaner results, use desktop Chrome and keep background noise low.</p>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Live MVP v2</p>
+          <h2>Listen to a video, detect factual claims, and generate evidence-backed AI assessments.</h2>
+          <p class="subcopy">This version has a real live listening mode using browser speech recognition. If deployed with an API key, it can call an AI checker from the Netlify backend.</p>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Start Listening</button>
+          <button id="stopBtn" class="secondary">Stop</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+      </section>
+
+      <section class="warning">
+        <strong>Important:</strong>
+        Real-time verdicts are AI assessments, not absolute truth. High-impact claims require human review and source validation.
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Live transcript</h3>
+            <span id="supportBadge">Checking browser support...</span>
+          </div>
+          <div id="interim" class="interim">Waiting for speech...</div>
+          <div id="transcript" class="feed empty">Transcript will appear here.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Claims detected</h3>
+            <span>Auto-queue</span>
+          </div>
+          <div class="manual">
+            <input id="manualClaim" placeholder="Type/paste a claim to check manually..." />
+            <button id="manualBtn">Check</button>
+          </div>
+          <div id="claims" class="feed empty">Detected claims will appear here.</div>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="panel-head">
+          <h3>AI fact-check results</h3>
+          <span id="apiStatus">Backend not tested yet</span>
+        </div>
+        <div id="results" class="results empty">Verdicts will appear here.</div>
+      </section>
+
+      <section class="panel roadmap">
+        <h3>Production upgrade path</h3>
+        <div class="road-grid">
+          <div><strong>1</strong><span>Browser speech recognition live MVP</span></div>
+          <div><strong>2</strong><span>Netlify AI checker with web/source search</span></div>
+          <div><strong>3</strong><span>Uploaded video transcription</span></div>
+          <div><strong>4</strong><span>YouTube transcript/link analysis</span></div>
+          <div><strong>5</strong><span>Chrome extension tab-audio overlay</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

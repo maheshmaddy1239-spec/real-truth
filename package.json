@@ -1,0 +1,13 @@
+{
+  "name": "truthbite-live-v2",
+  "version": "2.0.0",
+  "description": "Live MVP for speech-driven AI fact checking",
+  "scripts": {
+    "start": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "netlify-cli": "^17.38.1"
+  }
+}

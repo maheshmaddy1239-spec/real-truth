@@ -1,0 +1,60 @@
+Build the next version of TruthBite Live as a production-grade Chrome extension + web dashboard.
+
+Goal:
+Create a live AI fact-checking layer that listens to browser tab audio from YouTube/news/debate videos, transcribes speech, extracts factual claims, checks claims against trusted sources, and overlays evidence-backed verdicts on-screen.
+
+Core modules:
+1. Chrome extension
+   - Capture active tab audio where browser permissions allow.
+   - Show floating overlay on the video page.
+   - Overlay states: Listening, Claim Detected, Checking, Verdict Ready.
+   - User can expand a card to view evidence and sources.
+
+2. Web dashboard
+   - Live transcript
+   - Claims queue
+   - Verdict history
+   - Source whitelist
+   - Human review queue
+   - Exportable fact-check report
+
+3. Backend
+   - Audio transcription endpoint
+   - Claim extraction endpoint
+   - Fact-check endpoint
+   - Source retrieval/search module
+   - Verdict scoring module
+
+Verdict labels:
+- True
+- False
+- Misleading
+- Partial
+- Unverifiable
+
+Each result:
+- Original claim
+- Simplified claim
+- Verdict
+- Confidence
+- Evidence summary
+- Sources with URLs
+- Timestamp in video
+- Risk level
+- Human-review flag
+
+Critical safeguards:
+- Do not claim perfect truth detection.
+- Flag uncertainty clearly.
+- Avoid defamation.
+- Use trusted-source whitelist.
+- Store minimum user data.
+- Make all AI output explainable and source-backed.
+
+Tech recommendation:
+- React + TypeScript + Tailwind
+- Chrome Extension Manifest V3
+- Node/Netlify/Vercel backend
+- OpenAI Responses API for reasoning
+- Speech-to-text service for transcription
+- Search/retrieval API for source evidence
